@@ -248,8 +248,12 @@ assert(
 const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
 assert(llms.startsWith('# ' + site.name + '\n'), 'llms.txt title');
 assert.deepEqual(
-  [...llms.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]).sort(),
-  publicPaths(agents).map(canonical).sort(),
+  [...llms.matchAll(/\]\((https:[^)]+)\)/g)]
+    .map((m) => m[1])
+    .sort((a, b) => a.localeCompare(b)),
+  publicPaths(agents)
+    .map(canonical)
+    .sort((a, b) => a.localeCompare(b)),
   'llms.txt lists every public page once',
 );
 assert.equal(
