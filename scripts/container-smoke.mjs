@@ -101,6 +101,7 @@ if (process.env.EXPECTED_COMMIT)
 for (const route of [
   '/robots.txt',
   '/sitemap.xml',
+  '/llms.txt',
   '/favicon.svg',
   '/assets/coles-crossing-morning-1320.jpg',
   '/assets/coles-crossing-morning-1320.avif',

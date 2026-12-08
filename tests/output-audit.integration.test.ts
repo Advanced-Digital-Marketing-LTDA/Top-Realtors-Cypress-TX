@@ -153,3 +153,21 @@ test('actual output checker rejects a required page through an escaping ancestor
     }
   });
 });
+
+test('llms.txt links every public page and the checker rejects a missing one', () => {
+  const file = join(root, 'dist/llms.txt');
+  const original = readFileSync(file, 'utf8');
+  expect(original.startsWith('# Top Realtors Cypress TX\n')).toBe(true);
+  expect(original).toContain('(https://realtorscypresstx.com/privacy.html)');
+  expect(original).not.toMatch(/paid|sponsor/i);
+  writeFileSync(file, original.replace(/^- \[Privacy\].*\n/m, ''));
+  try {
+    const checked = checkOutput();
+    expect(checked.status, checked.stdout + checked.stderr).toBe(1);
+    expect(checked.stderr).toContain('llms.txt lists every public page once');
+  } finally {
+    writeFileSync(file, original);
+  }
+  const restored = checkOutput();
+  expect(restored.status, restored.stdout + restored.stderr).toBe(0);
+});
