@@ -37,6 +37,7 @@ async function smoke(
   const assets = new Set([
     '/robots.txt',
     '/sitemap.xml',
+    '/llms.txt',
     '/favicon.svg',
     '/assets/coles-crossing-morning-1320.jpg',
     '/assets/coles-crossing-morning-1320.avif',

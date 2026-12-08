@@ -245,6 +245,13 @@ assert(
     .readFileSync(path.join(root, 'robots.txt'), 'utf8')
     .includes(site.origin + '/sitemap.xml'),
 );
+const llms = fs.readFileSync(path.join(root, 'llms.txt'), 'utf8');
+assert(llms.startsWith('# ' + site.name + '\n'), 'llms.txt title');
+assert.deepEqual(
+  [...llms.matchAll(/\]\((https:[^)]+)\)/g)].map((m) => m[1]).sort(),
+  publicPaths(agents).map(canonical).sort(),
+  'llms.txt lists every public page once',
+);
 assert.equal(
   fs
     .readdirSync(path.join(root, 'realtors'))
