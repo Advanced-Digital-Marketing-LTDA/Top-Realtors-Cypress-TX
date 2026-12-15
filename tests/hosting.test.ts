@@ -54,7 +54,7 @@ async function serve(files: boolean) {
       delegated.push(req.url ?? '');
       // The adapter marks /_astro/ immutable; the hosting rules must keep no-cache.
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-      res.end('served ' + req.url);
+      res.end('served');
     }),
   );
   await new Promise<void>((ready) => server.listen(0, '127.0.0.1', ready));
@@ -95,7 +95,8 @@ test('existing files reach the adapter with every header and cache rule', async 
   ]) {
     const { response, body } = await get(route);
     expect(response.status, route).toBe(200);
-    expect(body).toBe('served ' + route);
+    expect(body).toBe('served');
+    expect(delegated.at(-1)).toBe(route);
     expect(response.headers.get('cache-control'), route).toBe(cache);
     for (const [key, value] of Object.entries(nginxHeaders))
       expect(response.headers.get(key), route + ' ' + key).toBe(value);
@@ -110,6 +111,8 @@ test('unknown, aliased, directory, trailing-slash and symlinked paths are genuin
     '/nope',
     '/about',
     '/about.html/',
+    '/about.html/child',
+    '/_image',
     '/404.html',
     '/realtors',
     '/realtors/',
