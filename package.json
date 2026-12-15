@@ -24,7 +24,7 @@
     "verify": "npm run check && npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
-    "@astrojs/node": "11.1.6",
+    "@astrojs/node": "11.1.15",
     "astro": "7.3.6",
     "zod": "4.6.7"
   },
