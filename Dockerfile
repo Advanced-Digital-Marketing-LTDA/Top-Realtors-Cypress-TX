@@ -11,16 +11,20 @@ COPY public ./public
 COPY scripts ./scripts
 ARG SOURCE_COMMIT
 RUN test -n "$SOURCE_COMMIT" || { echo 'SOURCE_COMMIT is required: use the full source SHA, or local for a disposable development image' >&2; exit 1; }; \
-    BUILD_COMMIT="$SOURCE_COMMIT" npm run build && chmod -R a+rX dist
+    BUILD_COMMIT="$SOURCE_COMMIT" npm run build && chmod -R a+rX dist && \
+    npm prune --omit=dev --ignore-scripts
 
-FROM nginx:stable-alpine@sha256:0985e772fb9f729e6fa0980da05fca5d9c468e870eed43071545afa9d2e27d94
-RUN rm -rf /usr/share/nginx/html/*
-COPY --chmod=0644 deploy/nginx.conf /etc/nginx/nginx.conf
-COPY --from=build /app/dist /usr/share/nginx/html
-USER 101:101
+FROM node:24.19.0-slim@sha256:a9f5f7c91a432850b2a8a7797adf5eadb6c733ceed61167806cee7ea7fbc29df
+WORKDIR /app
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=8080
+COPY --from=build /app/package.json ./package.json
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/scripts/serve.mjs ./scripts/serve.mjs
+COPY --from=build /app/scripts/lib/hosting.mjs ./scripts/lib/hosting.mjs
+USER node
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-  CMD wget -Y off -q -O /dev/null http://127.0.0.1:8080/healthz || exit 1
-STOPSIGNAL SIGQUIT
+  CMD ["node", "-e", "fetch('http://127.0.0.1:8080/healthz').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 ENTRYPOINT []
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["node", "scripts/serve.mjs"]

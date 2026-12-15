@@ -10,5 +10,3 @@
 !public/**
 !scripts/
 !scripts/**
-!deploy/
-!deploy/nginx.conf

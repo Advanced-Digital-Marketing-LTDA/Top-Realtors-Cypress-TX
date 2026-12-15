@@ -1,18 +1,20 @@
 # Astro verification
 
+Sections dated before December 15, 2026 record results against the retired Nginx runtime; the current Node runtime is described once, in the SIMPLIFY-1 section at the end.
+
 ## Public launch configuration — October 7, 2026
 
 For the authorized realtorscypresstx.com launch with indexing enabled, npm ci installed the frozen 561-package dependency set; FC_SEED=20261007 npm run verify passed 144 tests in eight files, zero Astro/TypeScript diagnostics, lint and formatting, and the 11-page/seven-profile build with 233 checked local references. Scoped mutation checks executed 181 non-static mutants: 151 killed and 30 survived, score 83.43%, with zero timeouts, uncovered mutants or errors. Chromium preview and actual non-root, read-only Nginx-container checks each passed 39 browser cases. The container HTTP smoke passed public routes, genuine404, headers, canonical/robots, media and its expected local build marker, and Docker reported healthy. The final release SHA and live deployment results are recorded in the release handoff.
 
 ## PR3 smoke and attribution follow-up
 
-The October 7, 2026 follow-up from `10729d9963eb5e83233f1af2e1a637c4997108c7` is recorded in [pr3-smoke-review.md](pr3-smoke-review.md): 144 tests passed, with zero Astro/TypeScript diagnostics; the build checked 11 pages, seven profiles and 233 local references. The rebuilt local Nginx image passed HTTP smoke and 39 browser checks, and all 20 generated files matched the earlier reviewed output. The accompanying deliverable manifest records final mutation accounting, committed-image identity and published-head checks.
+The October 7, 2026 follow-up from `10729d9963eb5e83233f1af2e1a637c4997108c7` was recorded in `docs/pr3-smoke-review.md` (removed in SIMPLIFY-1; see Git history): 144 tests passed, with zero Astro/TypeScript diagnostics; the build checked 11 pages, seven profiles and 233 local references. The rebuilt local Nginx image passed HTTP smoke and 39 browser checks, and all 20 generated files matched the earlier reviewed output. The accompanying deliverable manifest records final mutation accounting, committed-image identity and published-head checks.
 
 ## Earlier PR2 follow-up review
 
-This is the primary verification record for PR #2. The latest completed evidence before this review is the follow-up recorded in [pr2-follow-up.md](pr2-follow-up.md), checked into starting revision `e8efae89ede4e5cb319f7d3ccf7a79b748461ad0`. Final results for the present review belong in this section and must identify the tested revision and commands. The historical counts below do not describe the current test suite.
+This is the primary verification record for PR #2. The latest completed evidence before this review is the follow-up recorded in `docs/pr2-follow-up.md` (removed in SIMPLIFY-1; see Git history), checked into starting revision `e8efae89ede4e5cb319f7d3ccf7a79b748461ad0`. Final results for the present review belong in this section and must identify the tested revision and commands. The historical counts below do not describe the current test suite.
 
-Checked October 7, 2026 in the isolated `fix/pr2-review` checkout, starting from `e8efae89ede4e5cb319f7d3ccf7a79b748461ad0` and incorporating the concurrent upstream fixes at `8d36922f07d982c17c4223eaf5f32c1cb9b17798`. The tested changes and every comment disposition are in [pr2-review-fixes.md](pr2-review-fixes.md). The accompanying final deliverable manifest identifies the committed source tree, image and served marker; source documentation avoids embedding its own commit SHA.
+Checked October 7, 2026 in the isolated `fix/pr2-review` checkout, starting from `e8efae89ede4e5cb319f7d3ccf7a79b748461ad0` and incorporating the concurrent upstream fixes at `8d36922f07d982c17c4223eaf5f32c1cb9b17798`. The tested changes and every comment disposition were in `docs/pr2-review-fixes.md` (removed in SIMPLIFY-1; see Git history). The accompanying final deliverable manifest identifies the committed source tree, image and served marker; source documentation avoids embedding its own commit SHA.
 
 | Gate               | Current result                                                                                                                                                                                                                                                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,7 +37,7 @@ The follow-up record identifies the reviewed head as `2c8ac1fdf39b8b64857c94adb4
 | Mutation          | 222 instrumented, 40 static ignored, 182 executed; 151 killed, 31 survived, 82.97%; no timeouts, uncovered mutants or errors.                                           |
 | Browser/HTTP      | Actual Nginx suites passed 39 production checks and 36 draft-fixture checks; both smoke commands passed and the omitted profile returned 404.                           |
 
-See [pr2-follow-up.md](pr2-follow-up.md) for the observed regression failures, phone-mutant dispositions, draft-navigation adjustment and independent review. These results predate the current review fixes.
+See `docs/pr2-follow-up.md` in Git history for the observed regression failures, phone-mutant dispositions, draft-navigation adjustment and independent review. These results predate the current review fixes.
 
 ## Historical initial Astro run (October 6, 2026)
 

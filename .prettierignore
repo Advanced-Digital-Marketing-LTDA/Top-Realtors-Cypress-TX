@@ -10,5 +10,3 @@ reports
 .stryker-tmp
 test-results
 playwright-report
-docs/export-verification.md
-docs/pr1-triage.md

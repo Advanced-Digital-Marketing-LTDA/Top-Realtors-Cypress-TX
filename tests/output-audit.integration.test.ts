@@ -51,7 +51,7 @@ afterAll(() => {
 });
 
 test('homepage JSON-LD declares the Schema.org unordered ItemList value', () => {
-  const $ = load(readFileSync(join(root, 'dist/index.html'), 'utf8'));
+  const $ = load(readFileSync(join(root, 'dist/client/index.html'), 'utf8'));
   const graph = JSON.parse($('script[type="application/ld+json"]').text())[
     '@graph'
   ];
@@ -62,7 +62,7 @@ test('homepage JSON-LD declares the Schema.org unordered ItemList value', () => 
 });
 
 test('actual output checker rejects a duplicate sitemap location', () => {
-  const file = join(root, 'dist/sitemap.xml');
+  const file = join(root, 'dist/client/sitemap.xml');
   const original = readFileSync(file, 'utf8');
   const $ = load(original, { xml: true });
   $('urlset').append($('url').first().clone());
@@ -81,7 +81,7 @@ test('actual output checker rejects a duplicate sitemap location', () => {
 // Remove links that would independently expose the escape so these regressions
 // prove that every required output itself is checked, even when it is unlinked.
 function withoutLocalReferences(run: () => void) {
-  const dist = join(root, 'dist');
+  const dist = join(root, 'dist/client');
   const files = [
     ...readdirSync(dist).filter((name) => name.endsWith('.html')),
     ...readdirSync(join(dist, 'realtors')).map((name) => 'realtors/' + name),
@@ -120,7 +120,7 @@ test.each(['404.html', 'realtors/michele-harmon.html'])(
   'actual output checker rejects an escaping required-file symlink: %s',
   (route) => {
     withoutLocalReferences(() => {
-      const file = join(root, 'dist', route);
+      const file = join(root, 'dist/client', route);
       const outside = join(root, 'outside-page.html');
       renameSync(file, outside);
       symlinkSync(outside, file);
@@ -137,7 +137,7 @@ test.each(['404.html', 'realtors/michele-harmon.html'])(
 );
 test('actual output checker rejects a required page through an escaping ancestor symlink', () => {
   withoutLocalReferences(() => {
-    const directory = join(root, 'dist/realtors');
+    const directory = join(root, 'dist/client/realtors');
     const outside = join(root, 'outside-profiles');
     renameSync(directory, outside);
     symlinkSync(outside, directory, 'dir');
@@ -155,7 +155,7 @@ test('actual output checker rejects a required page through an escaping ancestor
 });
 
 test('llms.txt links every public page and the checker rejects a missing one', () => {
-  const file = join(root, 'dist/llms.txt');
+  const file = join(root, 'dist/client/llms.txt');
   const original = readFileSync(file, 'utf8');
   expect(original.startsWith('# Top Realtors Cypress TX\n')).toBe(true);
   expect(original).toContain('(https://realtorscypresstx.com/privacy.html)');

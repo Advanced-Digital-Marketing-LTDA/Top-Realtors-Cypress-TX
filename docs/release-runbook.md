@@ -1,6 +1,6 @@
 # Release and recovery record
 
-The selected artifact is an Astro static build served by pinned Nginx on8080 through Coolify's TLS proxy. Production origin: https://realtorscypresstx.com. No runtime adapter, persistent volume, database, CMS or provider credential is selected. See coolify.md for settings and commands.
+The selected artifact is a prerendered Astro build served by Astro's standalone Node adapter (`node scripts/serve.mjs`) on8080 through Coolify's TLS proxy. Production origin: https://realtorscypresstx.com. No persistent volume, database, CMS or provider credential is selected. See coolify.md for settings and commands.
 
 The user authorized the October 7, 2026 public launch through Coolify, selected realtorscypresstx.com and enabled search-engine indexing. Main is release. The launch includes publishing the domain/indexing correction and deploying its verified source commit. Actual new-SHA CI/branch enforcement is separate from local checks.
 

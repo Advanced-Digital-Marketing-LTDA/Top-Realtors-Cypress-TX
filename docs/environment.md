@@ -1,6 +1,6 @@
 # Environment registry
 
-Adapted from the pinned Site-Bootstrap-ADM registry. No runtime environment variables or provider credentials are required by the static site or Nginx. Public origin/indexing/sponsor are validated source fields in src/content/site.json; changing them requires rebuilding.
+Adapted from the pinned Site-Bootstrap-ADM registry. No provider credentials are required by the static site or its Node server; the image sets `NODE_ENV=production`, `HOST=0.0.0.0` and `PORT=8080` for the standalone adapter. Public origin/indexing/sponsor are validated source fields in src/content/site.json; changing them requires rebuilding.
 
 | Name                                | Purpose                                | Exposure/stage          | Default                             | Validation/failure                                                                                                          | Owner            |
 | ----------------------------------- | -------------------------------------- | ----------------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ---------------- |

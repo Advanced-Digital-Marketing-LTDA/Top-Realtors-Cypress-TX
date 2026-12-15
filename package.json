@@ -20,9 +20,11 @@
     "test:mutation": "stryker run --ignoreStatic",
     "build": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/write-build-marker.mjs && node scripts/check-built.mjs",
     "preview": "cross-env ASTRO_TELEMETRY_DISABLED=1 astro preview --host 127.0.0.1",
+    "start": "node scripts/serve.mjs",
     "verify": "npm run check && npm run lint && npm run format:check && npm test && npm run build"
   },
   "dependencies": {
+    "@astrojs/node": "11.1.6",
     "astro": "7.3.6",
     "zod": "4.6.7"
   },

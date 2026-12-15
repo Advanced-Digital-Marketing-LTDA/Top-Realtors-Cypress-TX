@@ -42,8 +42,7 @@ jobs:
             sleep 2
           done
           test "$(docker inspect --format '{{.State.Health.Status}}' cypress-astro-ci)" = healthy
-          test "$(docker exec cypress-astro-ci id -u)" = 101
-          docker exec cypress-astro-ci nginx -t
+          test "$(docker exec cypress-astro-ci id -u)" = 1000
       - name: Reject an image with missing static content
         run: |
           mkdir -p /tmp/cypress-empty-webroot
@@ -51,7 +50,7 @@ jobs:
           docker run -d --name cypress-astro-ci-negative --read-only \
             --tmpfs /tmp:rw,noexec,nosuid,size=16m --cap-drop ALL --security-opt no-new-privileges \
             --health-interval=1s --health-start-period=0s --health-start-interval=1s --health-retries=1 \
-            -v /tmp/cypress-empty-webroot:/usr/share/nginx/html:ro -p 127.0.0.1:8083:8080 cypress-astro:ci
+            -v /tmp/cypress-empty-webroot:/app/dist/client:ro -p 127.0.0.1:8083:8080 cypress-astro:ci
           for attempt in $(seq 1 15); do
             test "$(docker inspect --format '{{.State.Health.Status}}' cypress-astro-ci-negative)" = unhealthy && break
             sleep 1

@@ -19,7 +19,7 @@ import {
   servesNeighborhood,
   SITE_UPDATED,
 } from '../src/lib/contracts.ts';
-const root = path.resolve('dist');
+const root = path.resolve('dist/client');
 assert(
   !fs.lstatSync(root).isSymbolicLink(),
   'Build root must not be a symlink',
