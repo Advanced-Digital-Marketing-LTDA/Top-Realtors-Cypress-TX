@@ -68,14 +68,15 @@ function sendHtml(req, res, status, file) {
 }
 
 /**
- * Decoded, normalized request pathname, or undefined for a malformed URL.
+ * Normalized request pathname, still percent-encoded, or undefined for a
+ * malformed URL.
  * @param {string | undefined} url
  */
 export function requestPath(url) {
   try {
-    return path.posix.normalize(
-      decodeURIComponent(new URL(url ?? '/', 'http://host').pathname),
-    );
+    const { pathname } = new URL(url ?? '/', 'http://host');
+    decodeURIComponent(pathname); // throws on malformed percent-encoding
+    return path.posix.normalize(pathname);
   } catch {
     return undefined; // answered with 400 Bad Request
   }
@@ -133,7 +134,7 @@ export function withHostingRules(client, listener) {
     }
     const result = route(client, pathname);
     if (!result.serve) return sendHtml(req, res, result.status, result.file);
-    req.url = encodeURI(pathname);
+    req.url = pathname;
     return listener(req, res);
   };
 }

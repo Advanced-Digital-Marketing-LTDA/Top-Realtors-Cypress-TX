@@ -160,3 +160,11 @@ test('malformed percent-encoding is rejected before the adapter', async () => {
   expect(response.headers.get('x-content-type-options')).toBe('nosniff');
   expect(delegated).toEqual([]);
 });
+
+test('an encoded slash is not decoded into another page', async () => {
+  const { get, delegated } = await serve(true);
+  const { response, body } = await get('/%2Fabout.html');
+  expect(response.status).toBe(404);
+  expect(body).toBe('missing page');
+  expect(delegated).toEqual([]);
+});
