@@ -12,11 +12,11 @@ Change only what I explicitly ask you to change. Never remove, restyle, or "clea
 
 ## Website foundation
 
-Astro 7/TypeScript 6, Node 24.19/npm 11.9, one lockfile. Source content lives in src/content; dist and .astro are generated and ignored. No Python build/runtime/generator scripts. No CMS, accounts, forms, APIs, database or tracking service unless selected in the approved plan.
+Astro 7/TypeScript 6, Node 24.19/npm 11.9, one lockfile. Source content lives in src/content. `npm run build` prerenders every page into dist/client and builds Astro's standalone Node adapter (@astrojs/node) into dist/server; dist and .astro are generated and ignored. The container runs `node scripts/serve.mjs` on port 8080; scripts/lib/hosting.mjs holds the header, cache, 404 and /healthz rules. No Python build/runtime/generator scripts. No CMS, accounts, forms, APIs, database or tracking service unless selected in the approved plan.
 
 ## Verification
 
-Run `npm ci`, `npm run verify`, `npm run test:e2e`, the scoped `npm run test:mutation`, and actual container HTTP/browser smoke for serving changes. Ordinary tests discover fast-check properties against production URL/content/config rules. Record faults, seeds, survivors and pending live-host evidence. Keep docs/bootstrap.md, task/route/env/invariant/plan/runbook records current. Never weaken a test to hide a genuine failure.
+Commands: `npm ci`, `npm run verify` (check, lint, format:check, test, build), `npm run test:e2e`, the scoped `npm run test:mutation`, and for serving changes a real container: `docker build --build-arg SOURCE_COMMIT=<sha>`, run it read-only as in .github/workflows/checks.yml, then `EXPECTED_COMMIT=<sha> node scripts/container-smoke.mjs http://127.0.0.1:8082` and `E2E_BASE_URL=http://127.0.0.1:8082 npm run test:e2e`. Ordinary tests discover fast-check properties against production URL/content/config rules. Record faults, seeds, survivors and pending live-host evidence. Keep docs/bootstrap.md, task/route/env/invariant/plan/runbook records current. Never weaken a test to hide a genuine failure.
 
 ## Content and public boundaries
 

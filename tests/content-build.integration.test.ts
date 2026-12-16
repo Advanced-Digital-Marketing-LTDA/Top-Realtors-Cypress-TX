@@ -58,14 +58,17 @@ test('real content edits, safe text rendering, rename cleanup and draft exclusio
   let result = build();
   expect(result.status, result.stdout + result.stderr).toBe(0);
   let html = readFileSync(
-    join(root, 'dist/realtors/michele-harmon.html'),
+    join(root, 'dist/client/realtors/michele-harmon.html'),
     'utf8',
   );
   // First build uses unchanged source; now publish the synthetic edit into this isolated fixture.
   writeFileSync(file, JSON.stringify(data));
   result = build();
   expect(result.status, result.stdout + result.stderr).toBe(0);
-  html = readFileSync(join(root, 'dist/realtors/michele-harmon.html'), 'utf8');
+  html = readFileSync(
+    join(root, 'dist/client/realtors/michele-harmon.html'),
+    'utf8',
+  );
   let $ = load(html);
   expect($('.lede').text()).toBe(target.intro);
   expect(
@@ -75,26 +78,26 @@ test('real content edits, safe text rendering, rename cleanup and draft exclusio
   writeFileSync(file, JSON.stringify(data));
   result = build();
   expect(result.status, result.stdout + result.stderr).toBe(0);
-  expect(existsSync(join(root, 'dist/realtors/michele-harmon.html'))).toBe(
-    false,
-  );
   expect(
-    existsSync(join(root, 'dist/realtors/michele-harmon-renamed.html')),
+    existsSync(join(root, 'dist/client/realtors/michele-harmon.html')),
+  ).toBe(false);
+  expect(
+    existsSync(join(root, 'dist/client/realtors/michele-harmon-renamed.html')),
   ).toBe(true);
   target.draft = true;
   writeFileSync(file, JSON.stringify(data));
   result = build();
   expect(result.status, result.stdout + result.stderr).toBe(0);
   expect(
-    existsSync(join(root, 'dist/realtors/michele-harmon-renamed.html')),
+    existsSync(join(root, 'dist/client/realtors/michele-harmon-renamed.html')),
   ).toBe(false);
-  $ = load(readFileSync(join(root, 'dist/index.html'), 'utf8'));
+  $ = load(readFileSync(join(root, 'dist/client/index.html'), 'utf8'));
   expect($('.agent-row[data-profile="michele-harmon-renamed"]')).toHaveLength(
     0,
   );
-  expect(readFileSync(join(root, 'dist/sitemap.xml'), 'utf8')).not.toContain(
-    'michele-harmon-renamed',
-  );
+  expect(
+    readFileSync(join(root, 'dist/client/sitemap.xml'), 'utf8'),
+  ).not.toContain('michele-harmon-renamed');
 }, 30000);
 test('Astro rejects a symlinked output before deleting unrelated files', () => {
   const outside = join(root, 'outside-build');
@@ -128,13 +131,13 @@ test('restoring tracked content recovers the complete static build', () => {
   );
   const result = build();
   expect(result.status, result.stdout + result.stderr).toBe(0);
-  const $ = load(readFileSync(join(root, 'dist/index.html'), 'utf8'));
+  const $ = load(readFileSync(join(root, 'dist/client/index.html'), 'utf8'));
   expect($('.agent-row')).toHaveLength(8);
-  expect(existsSync(join(root, 'dist/realtors/michele-harmon.html'))).toBe(
-    true,
-  );
   expect(
-    existsSync(join(root, 'dist/realtors/michele-harmon-renamed.html')),
+    existsSync(join(root, 'dist/client/realtors/michele-harmon.html')),
+  ).toBe(true);
+  expect(
+    existsSync(join(root, 'dist/client/realtors/michele-harmon-renamed.html')),
   ).toBe(false);
 }, 30000);
 test('actual output checker rejects corrupt rating scores, counts and platform labels on home and profile', () => {
@@ -146,7 +149,7 @@ test('actual output checker rejects corrupt rating scores, counts and platform l
   expect(result.status, result.stdout + result.stderr).toBe(0);
   const statuses = [];
   for (const route of ['index.html', 'realtors/lippincott-team.html']) {
-    const file = join(root, 'dist', route);
+    const file = join(root, 'dist/client', route);
     const original = readFileSync(file, 'utf8');
     for (const [from, to] of [
       ['4.92 / 5', '0.12 / 5'],
@@ -219,7 +222,7 @@ test('actual checker rejects duplicate sitemap entries and symlinked required pa
       encoding: 'utf8',
       timeout: 10000,
     });
-  const sitemapFile = join(root, 'dist/sitemap.xml');
+  const sitemapFile = join(root, 'dist/client/sitemap.xml');
   const sitemap = readFileSync(sitemapFile, 'utf8');
   const $ = load(sitemap, { xml: true });
   writeFileSync(
@@ -231,7 +234,7 @@ test('actual checker rejects duplicate sitemap entries and symlinked required pa
   );
   const duplicate = check();
   writeFileSync(sitemapFile, sitemap);
-  const page = join(root, 'dist/404.html');
+  const page = join(root, 'dist/client/404.html');
   const html = readFileSync(page, 'utf8');
   const outside = join(root, 'outside-404.html');
   const linkedHtml = html.replace('href="#main"', 'href="/"');
@@ -247,7 +250,7 @@ test('actual checker rejects duplicate sitemap entries and symlinked required pa
     writeFileSync(page, html);
     rmSync(outside);
   }
-  const profileDir = join(root, 'dist/realtors');
+  const profileDir = join(root, 'dist/client/realtors');
   const outsideProfiles = join(root, 'outside-required-profiles');
   cpSync(profileDir, outsideProfiles, { recursive: true });
   const profileCopies = new Map(
@@ -266,7 +269,7 @@ test('actual checker rejects duplicate sitemap entries and symlinked required pa
           'href="https://realtorscypresstx.com/realtors/',
         ),
     );
-  const homeFile = join(root, 'dist/index.html');
+  const homeFile = join(root, 'dist/client/index.html');
   const home = readFileSync(homeFile, 'utf8');
   writeFileSync(
     homeFile,
@@ -311,10 +314,10 @@ test('actual indexing-enabled build emits index metadata while404 remains noinde
     const result = build();
     expect(result.status, result.stdout + result.stderr).toBe(0);
     for (const route of ['index.html', 'realtors/kevan-pewitt.html']) {
-      const $ = load(readFileSync(join(root, 'dist', route), 'utf8'));
+      const $ = load(readFileSync(join(root, 'dist/client', route), 'utf8'));
       expect($('meta[name=robots]').attr('content')).toBe('index, follow');
     }
-    const $ = load(readFileSync(join(root, 'dist/404.html'), 'utf8'));
+    const $ = load(readFileSync(join(root, 'dist/client/404.html'), 'utf8'));
     expect($('meta[name=robots]').attr('content')).toBe('noindex, follow');
   } finally {
     writeFileSync(file, original);

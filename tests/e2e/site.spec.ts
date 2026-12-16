@@ -73,7 +73,7 @@ for (const width of [1440, 375, 320])
           outside.push(request.url());
       });
       const response = await page.goto(path, { waitUntil: 'networkidle' });
-      // Framework preview serves the explicit 404 file as 200; Nginx must serve it as 404.
+      // Framework preview serves the explicit 404 file as 200; the Node server must serve it as 404.
       expect(response?.status()).toBe(
         path === '/404.html' && process.env.E2E_BASE_URL ? 404 : 200,
       );

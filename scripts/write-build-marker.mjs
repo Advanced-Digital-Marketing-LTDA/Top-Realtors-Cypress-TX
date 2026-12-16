@@ -8,7 +8,7 @@ if (commit === undefined)
 if (!/^[a-f0-9]{40}$/.test(commit) && commit !== 'local')
   throw new Error('BUILD_COMMIT must be a full commit SHA or local');
 fs.writeFileSync(
-  'dist/build.json',
+  'dist/client/build.json',
   JSON.stringify(
     { commit, origin: 'https://realtorscypresstx.com', framework: 'Astro' },
     null,

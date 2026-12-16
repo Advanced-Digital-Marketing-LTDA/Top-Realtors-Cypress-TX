@@ -1,3 +1,4 @@
+import node from '@astrojs/node';
 import { defineConfig } from 'astro/config';
 import { lstatSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -17,6 +18,7 @@ if (
 export default defineConfig({
   site: site.origin,
   output: 'static',
+  adapter: node({ mode: 'standalone' }),
   trailingSlash: 'never',
   build: { format: 'file' },
   devToolbar: { enabled: false },
