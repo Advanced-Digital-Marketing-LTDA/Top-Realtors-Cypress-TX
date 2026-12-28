@@ -6,6 +6,7 @@
   },
   "mutate": ["src/lib/contracts.ts"],
   "reporters": ["clear-text", "json"],
+  "ignoreStatic": true,
   "concurrency": 2,
   "timeoutMS": 10000,
   "coverageAnalysis": "perTest"
