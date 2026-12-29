@@ -3,8 +3,15 @@ on:
   push:
     branches: [main, 'build/**']
   pull_request:
+    # The review skips drafts.
+    types: [opened, synchronize, reopened, ready_for_review]
 permissions:
   contents: read
+# A newer push to a pull request ends its older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -21,7 +28,6 @@ jobs:
       - run: npm run verify
         env:
           BUILD_COMMIT: ${{ github.sha }}
-      - run: npm run test:mutation
       - run: npx playwright install --with-deps chromium
       - run: docker build --build-arg SOURCE_COMMIT="$GITHUB_SHA" -t cypress-astro:ci .
       - name: Serve the selected runtime
@@ -78,9 +84,10 @@ jobs:
           docker rm -f cypress-astro-ci cypress-astro-ci-negative || true
 
   verify-tests:
+    needs: verify
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -93,8 +100,43 @@ jobs:
       - run: npm install --global npm@11.9.0 --ignore-scripts
       - run: npm ci --ignore-scripts
       - name: Fail new and changed tests that detect nothing
-        uses: Advanced-Digital-Marketing-LTDA/workflows/verify-tests@b76bdd1dc5e39f159e51fdca3b75d7aabf674b86
+        uses: Advanced-Digital-Marketing-LTDA/workflows/verify-tests@b7c51ce179d3837abbc9ed3c3a5ab05f1aacd549
         with:
           base: origin/${{ github.base_ref }}
           tests: 'tests/**/*.test.ts'
           config: stryker.verify-tests.config.mjs
+
+  mutation:
+    needs: verify
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@395ad3262231945c25e8478fd5baf05154b1d79f # v6.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm install --global npm@11.9.0 --ignore-scripts
+      - run: npm ci --ignore-scripts
+      # It takes about 5 minutes. Reruns and new pushes do not draw a new sample.
+      - name: Mutation test a random sample of the changed lines
+        uses: Advanced-Digital-Marketing-LTDA/workflows/mutation-tests@b7c51ce179d3837abbc9ed3c3a5ab05f1aacd549
+        with:
+          base: origin/${{ github.base_ref }}
+          config: stryker.config.json
+
+  # Last, because it takes the longest.
+  adversarial-review:
+    needs: [verify, verify-tests, mutation]
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+    uses: ./.github/workflows/adversarial-review.yml
+    secrets:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
