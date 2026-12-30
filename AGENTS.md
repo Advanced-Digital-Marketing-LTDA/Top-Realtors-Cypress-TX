@@ -18,6 +18,10 @@ Astro 7/TypeScript 6, Node 24.19/npm 11.9, one lockfile. Source content lives in
 
 Commands: `npm ci`, `npm run verify` (check, lint, format:check, test, build), `npm run test:e2e`, the scoped `npm run test:mutation`, and for serving changes a real container: `docker build --build-arg SOURCE_COMMIT=<sha>`, run it read-only as in .github/workflows/checks.yml, then `EXPECTED_COMMIT=<sha> node scripts/container-smoke.mjs http://127.0.0.1:8082` and `E2E_BASE_URL=http://127.0.0.1:8082 npm run test:e2e`. Ordinary tests discover fast-check properties against production URL/content/config rules. Record faults, seeds, survivors and pending live-host evidence. Keep docs/bootstrap.md, task/route/env/invariant/plan/runbook records current. Never weaken a test to hide a genuine failure.
 
+## Tests
+
+Test core mechanics, not scenarios. Test each mechanic in isolation with invariants (rules that always hold) and metamorphic properties (change one input, check the direction of the result) over generated inputs. Never assert on one named scenario, date, seed or exact outcome. Every test must fail when its mechanic is broken.
+
 ## Content and public boundaries
 
 Preserve seven verified profiles, stable .html routes, linked source citations and licensed responsive photo copies. Lippincott is first. Keep a visible “Paid placement” disclosure in the feature card (the owner removed the profile-page notice on 2026-10-14); keep “Sponsored listing” on its directory row. Individual HAR ratings retain subject/count/platform/date/scope; missing metrics are omitted. Do not present an objective performance ranking or team-wide rating. Astro must escape source text and attributes. Local success does not establish CI, DNS/TLS, deployment or recovery.
