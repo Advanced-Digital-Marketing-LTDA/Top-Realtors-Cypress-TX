@@ -29,7 +29,7 @@ See the [Coolify runbook](docs/coolify.md), [routes](docs/routes.md), [environme
 
 ## License
 
-Top Realtors Cypress TX is licensed under the [PolyForm Shield License 1.0.0](LICENSE).
-Commercial use is permitted when it complies with that license. For uses not
-permitted by PolyForm Shield, see [commercial licensing](COMMERCIAL.md).
+Top Realtors Cypress TX is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+It permits noncommercial use. For commercial use, see
+[commercial licensing](COMMERCIAL.md).
 Third-party components and the photos credited in [ATTRIBUTION.md](ATTRIBUTION.md) keep their own licenses.
